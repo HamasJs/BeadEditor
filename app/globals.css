@@ -356,12 +356,22 @@ a {
 .bag-canvas,
 .bag-loading,
 .bag-fallback {
-  height: clamp(245px, 32vw, 400px);
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 5 / 4;
+  max-height: 460px;
   border-radius: 13px;
   background: radial-gradient(ellipse at 50% 72%, #e4d0cb, #f1e7de 72%);
   overflow: hidden;
 }
+.bag-canvas {
+  position: relative;
+}
 .bag-canvas canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: block;
   cursor: grab;
 }
@@ -375,6 +385,9 @@ a {
 }
 .orbit-controls {
   justify-content: center;
+}
+.orbit-controls button {
+  min-height: 44px;
 }
 .bag-fallback {
   display: grid;
@@ -395,11 +408,6 @@ a {
   .designer-side {
     gap: 18px;
   }
-  .bag-canvas,
-  .bag-loading,
-  .bag-fallback {
-    height: 340px;
-  }
 }
 @media (max-width: 480px) {
   .designer-layout {
@@ -407,11 +415,6 @@ a {
   }
   .floral-studio header {
     padding-inline: 14px;
-  }
-  .bag-canvas,
-  .bag-loading,
-  .bag-fallback {
-    height: 280px;
   }
 }
 .bead-grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(1px,.28vw,4px);padding:clamp(6px,1.1vw,15px);border-radius:12px;background:#e6d7ca}
@@ -487,3 +490,10 @@ a {
 .custom-paint-panel button{grid-column:1/-1}
 .active-paint{white-space:nowrap}
 @media(max-width:600px){.custom-paint-panel{position:static;margin-top:8px;width:min(225px,100%)}}
+
+@media (max-width: 480px) {
+  .studio-workspace .workspace-main { padding-inline: 12px; }
+  .designer-layout { padding-inline: 0; }
+  .orbit-controls { gap: 6px; }
+  .orbit-controls button { padding-inline: 9px; }
+}

@@ -95,11 +95,11 @@ export default function BagPreview({ assignment, frame, fallback, beads, panel }
       const { clientWidth, clientHeight } = host;
       if (!clientWidth || !clientHeight) return;
       camera.aspect = clientWidth / clientHeight;
-      camera.fov = camera.aspect < 1.3
-        ? THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(37 / 2)) * 1.3 / camera.aspect))
-        : 37;
+      // Keep the same framing on the limiting axis as the preview changes shape.
+      const halfAngle = Math.tan(THREE.MathUtils.degToRad(37 / 2));
+      camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(halfAngle / Math.min(1, camera.aspect)));
       camera.updateProjectionMatrix();
-      renderer.setSize(clientWidth, clientHeight);
+      renderer.setSize(clientWidth, clientHeight, false);
       draw();
     }
     const observer = new ResizeObserver(resize);
