@@ -1,0 +1,1 @@
+https://beadeditor.vercel.app/
